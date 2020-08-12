@@ -4,7 +4,11 @@
 Dependency injection support using `FunctionsStartup` and `IFunctionsHostBuilder` is GA and the [official documentation](https://docs.microsoft.com/en-us/azure/azure-functions/functions-dotnet-dependency-injection) is the best place for descriptions and samples.
 
 ## Configuration
-`IFunctionsConfigurationBuilder` support is currently in preview on nuget. This preview package adds a new override-able method on `FunctionsStartup`: 
+`IFunctionsConfigurationBuilder` support is currently in preview on nuget and only supported in the following host versions:
+- Any Functions v2 host version greater than 2.0.14192.0
+- Any Functions v3 host version greater than 3.0.14191.0 
+
+This preview package adds a new override-able method on `FunctionsStartup`: 
 ```
 public virtual void ConfigureAppConfiguration(IFunctionsConfigurationBuilder builder)
 ```
