@@ -1,9 +1,8 @@
-`FunctionsStartup` is the abstract base class for adding hooks into the **Configuration** and **Dependency Injection** initialization phase of the Azure Functions host.
+Version 1.1.0 of the Microsoft.Azure.Functions.Extensions package adds two new features to this class. This version of the package is currently in **preview on nuget** and supported in the following host versions:
+- Any Functions v2 host version **greater than 2.0.14192.0**
+- Any Functions v3 host version **greater than 3.0.14191.0**
 
-## Dependency Injection
-Dependency injection support using `FunctionsStartup` and `IFunctionsHostBuilder` is GA and the [official documentation](https://docs.microsoft.com/en-us/azure/azure-functions/functions-dotnet-dependency-injection) is the best place for descriptions and samples.
-
-## Configuration
+## Configuration support
 `IFunctionsConfigurationBuilder` support is currently in preview on nuget and only supported in the following host versions:
 - Any Functions v2 host version greater than 2.0.14192.0
 - Any Functions v3 host version greater than 3.0.14191.0 
@@ -22,8 +21,8 @@ When overridden, the Azure Functions host will call into this method and provide
 #### Important
 For Azure Function apps running in the Consumption or Premium plans, configuration values that are used in bindings cannot be modified with a custom configuration source. During startup, the host will check to see whether any properties have changed after calling into a `FunctionsStartup` class and if so the host will log an error and fail to start. This is because these plans require that the Functions Scale controller knows the proper settings to monitor for scale out, and if these values change, it can result in scaling errors.
 
-## FunctionHostBuilderContext
-`FunctionHostBuilderContext` support is currently in preview on nuget. `FunctionsHostBuilderContext` is a helpful class that can be accessed from either `IFunctionsConfigurationBuilder` or `IFunctionsHostBuilder` by calling the `GetContext()` extension method. For example:
+## FunctionHostBuilderContext support
+`FunctionsHostBuilderContext` is a helpful class that can be accessed from either `IFunctionsConfigurationBuilder` or `IFunctionsHostBuilder` by calling the `GetContext()` extension method. For example:
 ```
 public override void ConfigureAppConfiguration(IFunctionsConfigurationBuilder builder)
 {
