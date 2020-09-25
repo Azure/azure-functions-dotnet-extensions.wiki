@@ -1,3 +1,5 @@
+_Note -- this is part of official documentation now at https://docs.microsoft.com/en-us/azure/azure-functions/functions-dotnet-dependency-injection#customizing-configuration-sources_
+
 Version 1.1.0 of the Microsoft.Azure.Functions.Extensions package adds two new features to the `FunctionsStartup` class. This version of the package is currently in **preview on nuget** and supported in the following host versions:
 - Any Functions v2 host version **greater than 2.0.14192.0**
 - Any Functions v3 host version **greater than 3.0.14191.0**
